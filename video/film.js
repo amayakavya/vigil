@@ -216,7 +216,7 @@ function draw(t) {
   $("cap").textContent = line ? line.text : "";
   const now = LINES.filter(l => l.start <= Math.max(t, 0.6)).pop();
   $("count").textContent = `${now.part} of 5`; $("part").textContent = PARTS[now.part];
-  if (vis.a) { drawWave(t); show($("who"), ramp(t, L["1b"].start, L["1b"].start + 0.5)); }
+  if (vis.a) { drawWave(t); show($("who"), ramp(t, 0.2, 0.7)); }
   if (vis.b) drawCal(t);
   if (vis.c) drawBoard(t);
   if (vis.g) drawGeo(t);

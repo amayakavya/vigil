@@ -3,8 +3,8 @@
    Lines are paced at a speaking rate, so the captions double as the prompter
    when the voice is recorded. `hold` is extra time for something to be read. */
 const LINES = [
-  { id: "1a", part: 1, text: "This is VIGIL, a clip-on sensor that tells a mechanic which part of a machine is wearing out." },
-  { id: "1b", part: 1, text: "I am Amaya Kavya, an electronics and telecommunication student in Navi Mumbai, building it solo as team HEISENBUG." },
+  { id: "1a", part: 1, text: "I am Amaya Kavya, team HEISENBUG, and this is the project, VIGIL." },
+  { id: "1b", part: 1, text: "It is a clip-on sensor that tells a mechanic which part of a machine is wearing out." },
   { id: "2a", part: 2, text: "Police and defence posts depend on generators and pumps, and service them by the calendar." },
   { id: "2b", part: 2, text: "A bearing that starts failing between two services goes unnoticed until the machine stops." },
   { id: "2c", part: 2, text: "The analysers that could catch it often cost over 50,000 dollars and need a trained analyst." },
