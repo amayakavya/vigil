@@ -81,7 +81,15 @@ app = os.path.join(ROOT, "APPLICATION.md")
 if os.path.exists(app):
     sources["form"] = open(app).read()
 
+# the submission video: its narration, its page and the words film.js draws
+film = os.path.join(ROOT, "video")
+if os.path.exists(os.path.join(film, "film.js")):
+    t = Text(); t.feed(open(os.path.join(film, "index.html")).read())
+    quoted = [q for f in ("script.js", "film.js") for q in re.findall(r'"([^"\n]*)"', open(os.path.join(film, f)).read())]
+    sources["film"] = " ".join(t.out + quoted)
+
 need = {
+    "film": ["failures warned", "sustained range", "named in last 72 h", "pre-fault running hours"],
     "page": ["failures warned", "sustained range", "earlier than level doubled", "named in last 72 h", "pre-fault running hours"],
     "deck": ["failures warned", "sustained range", "earlier than level doubled", "named in last 72 h", "pre-fault running hours"],
     "form": ["sustained range", "earlier than level doubled", "named in last 72 h", "pre-fault running hours"],

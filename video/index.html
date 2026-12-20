@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VIGIL, submission video</title>
+<!-- The video's frames. render.mjs opens this page, calls draw(t) for each
+     frame and photographs it. Opened by hand it plays itself, so a cut can be
+     looked at without rendering. The board is the published console in a frame,
+     scrubbed, not a drawing of it. -->
+<style>
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url("../docs/fonts/inter.woff2") format("woff2"); }
+:root { --bg: #080a0d; --bar: #0a0d11; --rule: #1b2129; --rule-2: #2b333d; --ink: #e8ebee; --mid: #a9b0b9; --dim: #77808b; --faint: #454d57; --amber: #ffb000; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); overflow: hidden; }
+body { color: var(--ink); font: 400 28px/1.4 Inter, system-ui, sans-serif; font-feature-settings: "tnum", "zero", "cv11", "ss01"; }
+#film { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.top { position: absolute; inset: 0 0 auto 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--bar); border-bottom: 1px solid var(--rule-2); }
+.top b { font-size: 22px; font-weight: 650; letter-spacing: 0.34em; color: #fff; }
+.top i { margin-right: 22px; font-style: normal; color: var(--dim); }
+.top span { font-size: 18px; font-weight: 550; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mid); }
+.stage { position: absolute; left: 0; right: 0; top: 64px; height: 846px; overflow: hidden; }
+.sc { position: absolute; inset: 0; opacity: 0; }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; display: flex; align-items: center; justify-content: center; padding: 0 160px; border-top: 1px solid var(--rule-2); background: var(--bg); }
+.cap p { margin: 0; font-size: 38px; font-weight: 500; line-height: 1.34; letter-spacing: -0.01em; text-align: center; text-wrap: balance; color: #fff; }
+.note { position: absolute; left: 96px; bottom: 34px; margin: 0; font-size: 20px; color: var(--dim); }
+.lab { font-size: 20px; font-weight: 550; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mid); }
+canvas, svg { position: absolute; display: block; }
+svg text { font-family: Inter, sans-serif; }
+
+#a .mark { position: absolute; left: 96px; top: 110px; font-size: 190px; font-weight: 650; letter-spacing: 0.2em; line-height: 1; color: #fff; }
+#a .exp { position: absolute; left: 106px; top: 326px; font-size: 32px; color: var(--mid); }
+#a .who { position: absolute; right: 96px; top: 128px; text-align: right; }
+#a .who b { display: block; font-size: 52px; font-weight: 600; letter-spacing: -0.015em; color: #fff; }
+#a .who span { display: block; margin-top: 8px; font-size: 28px; color: var(--mid); }
+#a canvas { left: 96px; top: 440px; width: 1728px; height: 300px; }
+
+.stats { position: absolute; left: 96px; right: 96px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule-2); }
+.stats div { padding: 30px 36px 0 36px; border-right: 1px solid var(--rule-2); min-height: 250px; }
+.stats div:first-child { padding-left: 0; } .stats div:last-child { border-right: 0; }
+.stats b { display: block; font-size: 70px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: #fff; }
+.stats span { display: block; margin-top: 12px; font-size: 27px; line-height: 1.36; color: var(--ink); }
+.stats em { display: block; margin-top: 8px; font-size: 20px; font-style: normal; color: var(--dim); }
+
+#app { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+.tag { position: absolute; right: 0; bottom: 0; padding: 9px 18px; font-size: 20px; color: var(--mid); background: var(--bar); border: 1px solid var(--rule-2); border-width: 1px 0 0 1px; }
+
+table { position: absolute; left: 96px; right: 96px; top: 96px; width: 1728px; border-collapse: collapse; }
+th { padding: 0 0 20px; text-align: left; font-size: 20px; font-weight: 550; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mid); border-bottom: 1px solid var(--rule-2); }
+td { padding: 29px 56px 29px 0; font-size: 32px; line-height: 1.3; color: var(--mid); border-bottom: 1px solid var(--rule); }
+td:first-child { width: 17%; color: var(--dim); font-size: 28px; } td:nth-child(2) { width: 41%; }
+td:last-child, th:last-child { color: #fff; } td:last-child { font-weight: 560; }
+
+.phones { position: absolute; right: 96px; top: 60px; display: flex; gap: 36px; }
+.phones img { display: block; width: 324px; height: 700px; object-fit: cover; object-position: top; border: 1px solid var(--rule-2); }
+.phones figcaption { margin-top: 12px; font-size: 20px; color: var(--dim); } .phones figure { margin: 0; }
+.ladder { position: absolute; left: 96px; top: 60px; width: 1010px; }
+.ladder div { display: grid; grid-template-columns: 44px 1fr; gap: 26px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--rule); color: var(--dim); }
+.ladder i { width: 26px; height: 26px; margin-top: 7px; border: 2px solid var(--faint); } .ladder .on i { background: #fff; border-color: #fff; }
+.ladder b { display: block; font-size: 34px; font-weight: 600; line-height: 1.2; } .ladder .on b { color: #fff; }
+.ladder span { display: block; margin-top: 5px; font-size: 25px; } .ladder .on span { color: var(--mid); }
+
+#f .mark { position: absolute; left: 96px; top: 150px; font-size: 130px; font-weight: 650; letter-spacing: 0.2em; line-height: 1; color: #fff; }
+#f .url { position: absolute; left: 98px; top: 336px; font-size: 58px; font-weight: 560; letter-spacing: -0.015em; color: #fff; }
+#f .by { position: absolute; left: 98px; top: 460px; font-size: 30px; line-height: 1.6; color: var(--mid); }
+#f img { position: absolute; right: 96px; top: 150px; width: 480px; height: 480px; filter: grayscale(1) contrast(8); }
+</style>
+</head>
+<body>
+<div id="film">
+  <div class="top"><b>VIGIL</b><span><i id="count"></i><span id="part"></span></span></div>
+  <div class="stage">
+    <section class="sc" id="a">
+      <div class="mark">VIGIL</div>
+      <div class="exp">Vibration Intelligence Grid for Integrity and Lifecycle</div>
+      <div class="who" id="who"><b>Amaya Kavya</b><span>Founder and only member, team HEISENBUG</span><span>Electronics and telecommunication, Navi Mumbai</span></div>
+      <canvas id="wave" width="1728" height="300"></canvas>
+      <p class="note">One second of vibration recorded on a real bearing. IMS bearing data, NASA repository.</p>
+    </section>
+
+    <section class="sc" id="b">
+      <svg id="cal" width="1920" height="440" viewBox="0 0 1920 440"></svg>
+      <div class="stats" style="top:480px">
+        <div id="s1"><b>2,07,035</b><span>Maharashtra Police personnel, who depend on the force's machines</span><em>BPR&amp;D, 1 January 2024</em></div>
+        <div id="s2"><b>41 to 44%</b><span>of failures in large electric motors are the bearings, the largest single cause</span><em>EPRI 1982, IEEE 1985</em></div>
+        <div id="s3"><b>Over $50,000</b><span>often, for the analysis equipment, plus a trained analyst</span><em>US Department of Energy, 2010</em></div>
+      </div>
+    </section>
+
+    <section class="sc" id="c">
+      <iframe id="app" src="../docs/index.html?film#/demo"></iframe>
+      <div class="tag">The working app, replaying a recorded bearing test (IMS data, NASA repository)</div>
+    </section>
+
+    <section class="sc" id="g"><svg id="geo" width="1920" height="846" viewBox="0 0 1920 846"></svg></section>
+
+    <section class="sc" id="d">
+      <table>
+        <thead><tr><th></th><th>What exists</th><th>VIGIL</th></tr></thead>
+        <tbody id="rows">
+          <tr><td>To start</td><td>A learned model needs records of past failures</td><td>One day of listening, and the bearing number</td></tr>
+          <tr><td>The data</td><td>Often sent to a vendor's cloud</td><td>Stays on the site, over Bluetooth or a cable</td></tr>
+          <tr><td>The answer</td><td>A vibration level for an analyst to interpret</td><td>The failing part, by name</td></tr>
+          <tr><td>The cost</td><td>Often over $50,000 for the equipment</td><td>About ₹4,000 a point (estimate)</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Equipment cost: US Department of Energy, O&amp;M Best Practices Guide, 2010.</p>
+    </section>
+
+    <section class="sc" id="e"><svg id="lead" width="1920" height="846" viewBox="0 0 1920 846"></svg></section>
+
+    <section class="sc" id="p">
+      <div class="lab" style="position:absolute;left:96px;top:78px">Proposed pilot</div>
+      <div class="stats" style="top:130px">
+        <div><b>About 60</b><span>generators, pumps, motors and compressors at one police establishment</span></div>
+        <div><b>6 months</b><span>every warning checked against what is found when the machine is opened</span></div>
+        <div><b>₹10 lakh</b><span>0.73% of the state's 2023-24 police modernisation grant</span><em>BPR&amp;D, tentative figure. Costs are estimates.</em></div>
+      </div>
+      <div id="doe">
+        <div class="lab" style="position:absolute;left:96px;top:474px">Reported for predictive maintenance</div>
+        <div class="stats" style="top:526px">
+          <div><b>70 to 75%</b><span>fewer breakdowns</span></div>
+          <div><b>35 to 45%</b><span>less downtime</span></div>
+          <div><b>25 to 30%</b><span>lower maintenance cost</span></div>
+        </div>
+        <p class="note">US Department of Energy, O&amp;M Best Practices Guide, 2010. The pilot will measure VIGIL's own figures.</p>
+      </div>
+    </section>
+
+    <section class="sc" id="s">
+      <div class="ladder" id="ladder">
+        <div class="on"><i></i><p style="margin:0"><b>Method</b><span>Tested on NASA and Case Western bearing recordings</span></p></div>
+        <div class="on"><i></i><p style="margin:0"><b>App</b><span>Live on the web, works offline once opened</span></p></div>
+        <div class="on"><i></i><p style="margin:0"><b>Firmware</b><span>Builds for the ESP32-S3, agrees with the analysis on 12 of 12 NASA bearings</span></p></div>
+        <div><i></i><p style="margin:0"><b>Sensor board</b><span>Designed, not built yet</span></p></div>
+        <div><i></i><p style="margin:0"><b>Field pilot</b><span>Not started</span></p></div>
+      </div>
+      <div class="phones">
+        <figure><img id="ph1" src="build/phone-1.png" alt=""><figcaption>Opening screen</figcaption></figure>
+        <figure><img id="ph2" src="build/phone-2.png" alt=""><figcaption>Verdict, on recorded data</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sc" id="f">
+      <div class="mark">VIGIL</div>
+      <div class="url">amayakavya.github.io/vigil</div>
+      <div class="by">Amaya Kavya, team HEISENBUG<br>Seva First Innovation Challenge 2026, Defence<br>Code: github.com/amayakavya/vigil</div>
+      <img src="../figures/qr.png" alt="">
+    </section>
+  </div>
+  <div class="cap"><p id="cap"></p></div>
+</div>
+<script src="script.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
