@@ -16,7 +16,8 @@ const LINES = [
   { id: "4c", part: 4, text: "The pilot I propose is about 60 machines at one Maharashtra Police establishment." },
   { id: "4d", part: 4, text: "The US Department of Energy reports 70 to 75% fewer breakdowns from this kind of maintenance.", hold: 0.8 },
   { id: "5a", part: 5, text: "Today it is a proof of concept. The method, the app and the firmware work on recorded data. The sensor board is not built yet." },
-  { id: "5b", part: 5, text: "The bench build comes next, then the pilot. You can run the app now, at this address.", hold: 1.5 },
+  { id: "5b", part: 5, text: "The bench build comes next, then the pilot. You can run the app now, at this address.", hold: 0.8 },
+  { id: "5c", part: 5, text: "Thank you.", hold: 1.2 },
 ];
 const PARTS = ["", "Name and team", "The problem", "The solution", "Innovation and impact", "Stage today"];
 const RATE = 2.5, GAP = 0.55;                 // words a second, and the breath between lines

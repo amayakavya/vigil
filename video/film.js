@@ -9,7 +9,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const INK = "#e8ebee", MID = "#a9b0b9", DIM = "#77808b", FAINT = "#454d57", RULE = "#2b333d", AMBER = "#ffb000";
 
 const SCENES = [["a", "1a", "1b"], ["b", "2a", "2c"], ["c", "3a", "3a"], ["g", "3b", "3b"], ["c", "3c", "3c"],
-  ["d", "4a", "4a"], ["e", "4b", "4b"], ["p", "4c", "4d"], ["s", "5a", "5a"], ["f", "5b", "5b"]]
+  ["d", "4a", "4a"], ["e", "4b", "4b"], ["p", "4c", "4d"], ["s", "5a", "5a"], ["f", "5b", "5c"]]
   .map(([id, a, b]) => ({ id, from: L[a].start, to: L[b].end }));
 SCENES[0].from = 0; SCENES[SCENES.length - 1].to = DURATION + 1;
 
