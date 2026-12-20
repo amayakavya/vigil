@@ -1,7 +1,7 @@
 /* Renders the submission video.
      node render.mjs                     the whole film, to build/vigil-seva.mp4
      node render.mjs --stills 5,40,60    single frames, to build/still-*.png
-     node render.mjs --voice voice.m4a   lays a recorded voice under the rendered film
+     node render.mjs --voice voice.m4a [--trim 0.6]   lays a recorded voice under the rendered film
    Needs Playwright (PLAYWRIGHT, a path to its package) and ffmpeg (FFMPEG).
    CHROME names a browser when Playwright has not fetched its own. */
 import { createRequire } from "node:module";
@@ -22,8 +22,10 @@ const ff = a => { const r = spawnSync(FFMPEG, ["-hide_banner", "-loglevel", "err
 const film = path.join(OUT, "vigil-seva.mp4"), voiced = path.join(OUT, "vigil-seva-voice.mp4");
 
 if (arg("--voice")) {
-  // brought to broadcast loudness and held to the film's own length
-  ff(["-i", film, "-i", path.resolve(arg("--voice")), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11,apad", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-t", String(DURATION), "-movflags", "+faststart", voiced]);
+  // --trim is the reader's lag behind the captions, taken off the front. The last second is
+  // faded, which loses the tap that stops the recorder. Speech is brought to -16 LUFS.
+  const af = `atrim=start=${Number(arg("--trim") || 0)},asetpts=PTS-STARTPTS,highpass=f=80,afftdn=nr=8,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=0.2,afade=t=out:st=${(DURATION - 1.8).toFixed(2)}:d=0.3,apad`;
+  ff(["-i", film, "-i", path.resolve(arg("--voice")), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", af, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-t", String(DURATION), "-movflags", "+faststart", voiced]);
   console.log(voiced); process.exit(0);
 }
 
