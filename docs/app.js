@@ -438,7 +438,7 @@ function render() {
   put($("sitenote"), T >= END - 0.01 ? "Every test has ended" : `${(END - T) / 24 > 1 ? Math.round((END - T) / 24) + " days" : Math.round(END - T) + " h"} of data left`);
   $("scrub").value = Math.round(10000 * T / END);
   renderFleet(); renderPoint(); drawTrend(); drawFall(); renderJobs(); renderLog(); drawLanes();
-  if (!step) { const s = story(); put($("story"), s.text); $("story").classList.toggle("warn", s.warn); }
+  if (!step) { const s = story(); put($("story"), s.text); $("story").classList.toggle("warn", !!s.warn); }
 }
 function frame(now) {
   if (playing && !$("board").hidden) {
@@ -452,7 +452,7 @@ function frame(now) {
 }
 function toggle() {
   if (!R) return;
-  if (T >= END) { T = 0; ui.logCount = -1; $("jobs").dataset.sig = ""; playing = true; }
+  if (T >= END) { T = 0; ui.logCount = -1; $("jobs").dataset.sig = "stale"; playing = true; }
   else playing = !playing;
   $("play").textContent = playing ? "Pause" : "Play";
   render();
@@ -505,7 +505,7 @@ function buildSteps() {
 }
 function go(n) {
   step = n;
-  ui.logCount = -1; $("jobs").dataset.sig = "";
+  ui.logCount = -1; $("jobs").dataset.sig = "stale";
   if (!n) { pinned = false; T = 0; playing = true; $("play").textContent = "Pause"; }
   else { const s = STEPS[n - 1]; pinned = true; T = s.from; goal = s.to; pace = (s.to - s.from) / 3.2; playing = s.to > s.from; }
   const s = n ? STEPS[n - 1] : null;
